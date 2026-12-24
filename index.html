@@ -13,8 +13,9 @@
 <script src="orb-cube.js"></script>
 <script src="ds/av-charts.js"></script>
 <script src="ds/av-lib.js"></script>
+<script src="ds/av-live.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#0B0B0C;--c0:#0F0F11;--c1:#121214;--c2:#141416;--c3:#18181B;--b0:#1E1E21;--b1:#232326;--b3:#2A2A2E;--b4:#3A3A40;--t4:#5A5955;--t3:#7A7874;--t2:#A3A19C;--t1:#D9D7D2;--t0:#F2F2F0;--ion:#1FDDFF;--cta:#FF4B1F;--hdr:rgba(11,11,12,.86);color-scheme:dark}:root[data-theme="light"]{--bg:#F4F2EE;--c0:#FFFFFF;--c1:#FAF9F7;--c2:#F3F1ED;--c3:#EDEBE7;--b0:#E6E4E0;--b1:#DFDDD9;--b3:#D4D2CE;--b4:#BDBBB7;--t4:#6E6C68;--t3:#5E5D59;--t2:#454440;--t1:#2A2A2C;--t0:#141414;--ion:#006A82;--cta:#141414;--hdr:rgba(244,242,238,.86);color-scheme:light}html,body{margin:0;background:var(--bg);color:var(--t0);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}*{box-sizing:border-box}a{color:var(--t0)}a:hover{color:var(--ion)}input,button{font:inherit}img{max-width:100%}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--b0);border-radius:10px}</style>
+<style>:root{--bg:#0B0B0C;--c0:#0F0F11;--c1:#121214;--c2:#141416;--c3:#18181B;--b0:#1E1E21;--b1:#232326;--b3:#2A2A2E;--b4:#3A3A40;--t4:#5A5955;--t3:#7A7874;--t2:#A3A19C;--t1:#D9D7D2;--t0:#F2F2F0;--ion:#1FDDFF;--cta:#FF4B1F;--hdr:rgba(11,11,12,.86);color-scheme:dark}:root[data-theme="light"]{--bg:#F4F2EE;--c0:#FFFFFF;--c1:#FAF9F7;--c2:#F3F1ED;--c3:#EDEBE7;--b0:#E6E4E0;--b1:#DFDDD9;--b3:#D4D2CE;--b4:#BDBBB7;--t4:#6E6C68;--t3:#5E5D59;--t2:#454440;--t1:#2A2A2C;--t0:#141414;--ion:#006A82;--cta:#141414;--hdr:rgba(244,242,238,.86);color-scheme:light}html,body{margin:0;background:var(--bg);color:var(--t0);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}*{box-sizing:border-box}a{color:var(--t0)}a:hover{color:var(--ion)}input,button{font:inherit}img{max-width:100%}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--b0);border-radius:10px}.av-select-menu{position:fixed;z-index:300;max-height:320px;overflow-y:auto;padding:6px;border-radius:12px;border:1px solid var(--b3);background:var(--c2);box-shadow:0 24px 60px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px;animation:av-select-menu-in .14s cubic-bezier(.3,.7,.4,1);font-family:Inter,sans-serif}@keyframes av-select-menu-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.av-select-menu__option{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 12px 0 10px;border:0;border-radius:8px;background:transparent;color:var(--t1);font:inherit;font-size:14px;text-align:left;white-space:nowrap;cursor:pointer}.av-select-menu__option svg{color:var(--ion)}.av-select-menu__option:hover,.av-select-menu__option:focus-visible{background:var(--c3);color:var(--t0);outline:0}.av-select-menu__option[aria-selected=true]{color:var(--t0);font-weight:500}.av-select-menu__option:disabled{opacity:.4;cursor:default}@media (pointer:coarse){.av-select-menu__option{min-height:44px}}</style>
 </helmet>
 <template id="__bundler_thumbnail" data-bg-color="#0B0B0C"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#FF4B1F"></stop><stop offset="1" stop-color="#1FDDFF"></stop></linearGradient></defs><rect width="100" height="100" fill="#0B0B0C"></rect><rect x="30" y="30" width="18" height="18" rx="4" fill="url(#tg)"></rect><rect x="52" y="30" width="18" height="18" rx="4" fill="#2A2A2E"></rect><rect x="30" y="52" width="18" height="18" rx="4" fill="#2A2A2E"></rect><rect x="52" y="52" width="18" height="18" rx="4" fill="url(#tg)"></rect></svg></template>
 <div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:{{ shellDir }};background:var(--bg);color:var(--t0)">
@@ -52,6 +53,7 @@
     <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)">{{ page.group }} · {{ page.count }}</span>
     <h1 style="margin:0;font-size:clamp(28px,6vw,48px);font-weight:600;letter-spacing:-0.04em;line-height:1.02;overflow-wrap:anywhere">{{ page.label }}</h1>
     <p style="margin:0;max-width:70ch;font-size:clamp(14px,1.6vw,15px);line-height:1.55;color:var(--t2);text-wrap:pretty">{{ page.desc }}</p>
+    <sc-if value="{{ liveLoading }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;padding:24px;border:1px dashed var(--b3);border-radius:16px;color:var(--t3);font-size:14px">Loading the live captures for this page…</p></sc-if>
     <sc-if value="{{ hasVariants }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--t4)">PREVIEW WIDTH</span>
@@ -108,34 +110,91 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
 class Component extends DCLogic {
-  state = { lib: null, page: localStorage.getItem('avds2-page') || 'overview', light: false, q: '', closed: {}, hide: {}, copied: null, w: window.innerWidth, navOpen: false, pw: 'fill' };
+  state = { live: {}, lib: null, page: localStorage.getItem('avds2-page') || 'overview', light: false, q: '', closed: {}, hide: {}, copied: null, w: window.innerWidth, navOpen: false, pw: 'fill' };
+  ddInit() {
+    if (this.ddOn) return; this.ddOn = true;
+    const doc = document, setV = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set;
+    let pop = null, cur = null;
+    const close = (refocus) => { if (!pop) return; pop.remove(); pop = null; const s = cur; cur = null; if (s) s.setAttribute('aria-expanded', 'false'); if (refocus && s) s.focus(); };
+    const pick = (s, v) => { if (s.value !== v) { setV.call(s, v); s.dispatchEvent(new Event('change', { bubbles: true })); } close(true); };
+    const open = (s) => {
+      close(false); cur = s; s.setAttribute('aria-expanded', 'true');
+      const r = s.getBoundingClientRect(), opts = Array.from(s.options).filter(o => !o.hidden);
+      pop = doc.createElement('div'); pop.setAttribute('role', 'listbox'); pop.setAttribute('aria-label', s.getAttribute('aria-label') || 'Options'); pop.className = 'av-select-menu';
+      opts.forEach((o, i) => {
+        const b = doc.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.className = 'av-select-menu__option';
+        const on = o.value === s.value; b.setAttribute('aria-selected', on ? 'true' : 'false'); if (o.disabled) b.disabled = true;
+        b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:' + (on ? 1 : 0) + '"><path d="M5 12.5 10 17 19 7"/></svg>';
+        const t = doc.createElement('span'); t.textContent = o.textContent; b.appendChild(t);
+        b.addEventListener('click', e => { e.preventDefault(); pick(s, o.value); });
+        b.addEventListener('keydown', e => {
+          const bs = Array.from(pop.querySelectorAll('.av-select-menu__option:not(:disabled)')), k = bs.indexOf(b);
+          if (e.key === 'ArrowDown') { e.preventDefault(); (bs[k + 1] || bs[0]).focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); (bs[k - 1] || bs[bs.length - 1]).focus(); }
+          else if (e.key === 'Home') { e.preventDefault(); bs[0].focus(); }
+          else if (e.key === 'End') { e.preventDefault(); bs[bs.length - 1].focus(); }
+          else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+          else if (e.key === 'Tab') close(false);
+        });
+        pop.appendChild(b);
+      });
+      doc.body.appendChild(pop);
+      const w = Math.max(r.width, 200), h = Math.min(pop.scrollHeight, 320), below = window.innerHeight - r.bottom - 12;
+      pop.style.minWidth = w + 'px'; pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+      pop.style.top = (below >= h || below >= r.top - 12 ? r.bottom + 6 : r.top - h - 6) + 'px';
+      (pop.querySelector('[aria-selected=true]:not(:disabled)') || pop.querySelector('.av-select-menu__option:not(:disabled)'))?.focus({ preventScroll: true });
+    };
+    this.ddDown = e => {
+      const s = e.target.closest && e.target.closest('select');
+      if (s && !s.multiple && !s.disabled && s.size <= 1 && e.button === 0) { e.preventDefault(); if (cur === s) close(true); else { s.focus(); open(s); } return; }
+      if (pop && !pop.contains(e.target)) close(false);
+    };
+    this.ddKey = e => { const s = e.target; if (s && s.tagName === 'SELECT' && !s.multiple && !s.disabled && (e.key === 'Enter' || e.key === ' ' || (e.altKey && e.key === 'ArrowDown'))) { e.preventDefault(); open(s); } };
+    this.ddScroll = e => { if (pop && !pop.contains(e.target)) close(false); };
+    this.ddClose = () => close(false);
+    doc.addEventListener('mousedown', this.ddDown, true); doc.addEventListener('keydown', this.ddKey, true);
+    window.addEventListener('scroll', this.ddScroll, true); window.addEventListener('resize', this.ddClose);
+  }
   async componentDidMount() {
+    try { this.ddInit(); } catch (e) {}
     this.onResize = () => this.setState({ w: window.innerWidth });
     this.onKey = e => { if (e.key === 'Escape' && this.state.navOpen) this.setState({ navOpen: false }); };
     window.addEventListener('resize', this.onResize); window.addEventListener('keydown', this.onKey);
     while (!window.AvDS) await new Promise(r => setTimeout(r, 40));
     const { T, C, P, K, S } = window.AvDS;
+    if (window.AvLive && window.AvLive.tokens) window.AvLive.tokens.forEach(r => { if (!T.COLOR_TOKENS.some(x => x[1] === r[1])) T.COLOR_TOKENS.push(r); });
     const LEGACY = new Set(['charts','kpi','posture-score','fix-list','findings-tree','story-banner','org-row','intro-frame','kpi-cards','code-snippet','date-picker','file-uploader','number-input','password-input','slider','structured-list','text-area','toggletip','progress-indicator','pagination','accordion','tile','checkbox','radio-button','loading']);
+    const LV = window.AvLive, all0 = {};
+    const reg = (list, group) => list.forEach(p => { all0[p.id] = { ...p, group }; });
+    reg(P.FOUNDATIONS, 'Foundations'); reg(C.COMPONENTS, 'Components'); reg(P.PATTERNS, 'Patterns & cards'); reg(K.CARDS, 'Patterns & cards'); reg((S && S.SCREENS) || [], 'States & extras');
+    if (LV) LV.pages.forEach(p => { all0[p.id] = { ...p, variants: null }; });
+    const pick = (ids, group, ren) => ids.map(id => all0[id]).filter(Boolean).filter(p => !LEGACY.has(p.id)).map(p => ({ ...p, group, label: (ren && ren[p.id]) || p.label }));
+    const KEEPOV = new Set(['Report preview · Executive', 'Report preview · Full findings', 'Report preview · Compliance', 'Toast']);
+    if (all0['overlays']) all0['overlays'] = { ...all0['overlays'], label: 'Report previews & toast', variants: all0['overlays'].variants.filter(v => KEEPOV.has(v.name)) };
+    if (all0['profile-menu']) all0['profile-menu'] = { ...all0['profile-menu'], variants: all0['profile-menu'].variants.filter(v => v.name !== 'Sidebar menu') };
+    const DUP_PAT = new Set(['sidebar', 'top-bar', 'buddy-launcher', 'story-banner']);
     const groups0 = [
-      { label: 'Foundations', pages: P.FOUNDATIONS.map(p => ({ ...p, group: 'Foundations' })) },
+      { label: 'Foundations', pages: pick([...P.FOUNDATIONS.map(f => f.id), 'eng-handbook', 'live-vars', 'live-assets'], 'Foundations', { 'live-vars': 'Dashboard variables', 'live-assets': 'Icons, logos and mascots' }) },
       { label: 'Color tokens', pages: [...new Set(T.COLOR_TOKENS.map(t => t[0]))].map(c => ({ id: 'tok-' + c.toLowerCase(), label: c, group: 'Color tokens', kind: 'tokens', cat: c, desc: c + ' tokens. Tap a token to copy var(). Light values apply under [data-theme="light"].' })) },
-      { label: 'Components', pages: C.COMPONENTS.map(p => ({ ...p, group: 'Components' })).sort((a, b) => a.label.localeCompare(b.label)) },
-      { label: 'Dashboard patterns', pages: P.PATTERNS.map(p => ({ ...p, group: 'Dashboard patterns' })) },
-      { label: 'Cards & graphs', pages: K.CARDS.map(p => ({ ...p, group: 'Cards & graphs' })) },
-      { label: 'Dashboard screens', pages: ((S && S.SCREENS) || []).map(p => ({ ...p, group: 'Dashboard screens' })) },
+      { label: 'Components', pages: pick(C.COMPONENTS.map(c => c.id), 'Components').sort((a, b) => a.label.localeCompare(b.label)) },
+      { label: 'Patterns & cards', pages: pick([...P.PATTERNS.map(x => x.id).filter(id => !DUP_PAT.has(id)), ...K.CARDS.map(x => x.id)], 'Patterns & cards') },
+      { label: 'Pages', pages: pick(['live-shell', 'live-intro', 'live-overview', 'live-findings', 'live-identities', 'live-scans', 'live-bulletins', 'live-portfolio', 'live-clients', 'live-members', 'live-connect', 'live-govern', 'live-deploy', 'live-observe', 'settings-v2', 'live-overlays'], 'Pages', { 'settings-v2': 'Settings' }) },
+      { label: 'States & extras', pages: pick(['screen-kit', 'v2-latest', 'profile-menu', 'row-actions', 'org-panel', 'help-guide-v2', 'buddy-chat', 'overlays'], 'States & extras') },
     ];
-    const groups = groups0.map(g => ({ ...g, pages: g.pages.filter(p => !LEGACY.has(p.id)) })).filter(g => g.pages.length);
+    const groups = groups0.filter(g => g.pages.length);
     const F = id => P.FOUNDATIONS.find(f => f.id === id).css;
     const compCss = [C.BASE_CSS, ...groups.flatMap(g => g.pages).filter(p => p.css && p.group !== 'Foundations').map(p => `\n/* ── ${p.label} ── */\n${p.css}`), '\n/* ── Type ── */\n' + F('type'), '\n/* ── Effects ── */\n' + F('effects'), '\n' + P.RESPONSIVE_CSS].join('\n');
     const tokCss = T.tokensCSS();
     let el = document.getElementById('avds-lib'); if (!el) { el = document.createElement('style'); el.id = 'avds-lib'; document.head.appendChild(el); }
-    el.textContent = tokCss + '\n' + compCss + '\n' + P.DOC_CSS;
+    el.textContent = tokCss + '\n' + compCss + '\n' + P.DOC_CSS + (LV ? '\n/* live dashboard */\n' + LV.css : '');
     let charts = ''; try { charts = await (await fetch('ds/av-charts.js')).text(); } catch (e) {}
     this.setState({ lib: { T, groups, compCss, tokCss, charts } });
-    this.applyTheme(); this.hydrate();
+    this.applyTheme(); this.hydrate(); this.loadLive();
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); }
-  componentDidUpdate() { this.applyTheme(); this.hydrate(); }
+  componentWillUnmount() { if (this.ddDown) { document.removeEventListener('mousedown', this.ddDown, true); document.removeEventListener('keydown', this.ddKey, true); window.removeEventListener('scroll', this.ddScroll, true); window.removeEventListener('resize', this.ddClose); } window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); }
+  componentDidUpdate() { this.applyTheme(); this.hydrate(); this.loadLive(); }
+  async loadLive() { const L = this.state.lib; if (!L) return; const pg = L.groups.flatMap(g => g.pages).find(p => p.id === this.state.page); if (!pg || !pg.file || this.state.live[pg.id] || this._ll === pg.id) return; this._ll = pg.id;
+    try { const d = await (await fetch(pg.file)).json(); let st = document.getElementById('avds-live-' + pg.id); if (!st) { st = document.createElement('style'); st.id = 'avds-live-' + pg.id; document.head.appendChild(st); } st.textContent = d.css || ''; const DROP = { 'live-overlays': ['Help guide', 'AviBuddy chat'] }; this.setState(s => ({ live: { ...s.live, [pg.id]: (d.variants || []).filter(v => !(DROP[pg.id] || []).includes(v.name)) } })); } catch (e) { this.setState(s => ({ live: { ...s.live, [pg.id]: [{ name: 'Could not load this page', html: '<p style="color:var(--t3)">Reload to try again.</p>' }] } })); } this._ll = null; }
   hydrate() { const run = () => { document.querySelectorAll('.av-js-indeterminate').forEach(e => e.indeterminate = true); window.AvCharts && window.AvCharts.hydrate(document); }; run(); setTimeout(run, 60); setTimeout(run, 400); }
   applyTheme() { const l = (this.props.theme === 'light') !== this.state.light, t = l ? 'light' : 'dark'; if (document.documentElement.getAttribute('data-theme') !== t) { document.documentElement.setAttribute('data-theme', t); setTimeout(() => window.AvCharts && window.AvCharts.redraw(document), 30); } }
   copy(text, key) { try { navigator.clipboard.writeText(text); } catch (e) {} this.setState({ copied: key }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ copied: null }), 1400); }
@@ -151,18 +210,19 @@ class Component extends DCLogic {
     const PW = [['fill', 'Fill', 'none'], ['1280', '1280', '1280px'], ['768', '768', '768px'], ['375', '375', '375px'], ['320', '320', '320px']];
     const pwCur = PW.find(p => p[0] === S.pw) || PW[0];
     Object.assign(base, { pwMax: pwCur[2], pwOutline: S.pw === 'fill' ? 'none' : '1px dashed var(--b3)', widths: PW.map(([id, label]) => ({ label, on: S.pw === id, pick: () => this.setState({ pw: id }), bg: S.pw === id ? 'var(--t0)' : 'transparent', fg: S.pw === id ? 'var(--bg)' : 'var(--t2)' })) });
-    if (!L) return { ...base, loading: true, nav: [], page: { group: 'Foundations', label: 'Dashboard design system', desc: '', count: '' }, variants: [], tokens: [], isTokens: false, hasVariants: false, hasCss: false, pageCss: '', cssLbl: '', copyCss: () => {}, prev: { d: 'none', label: '', go: () => {} }, next: { d: 'none', label: '', go: () => {} }, dlTokens: () => {}, dlComponents: () => {}, dlCharts: () => {} };
+    if (!L) return { ...base, loading: true, nav: [], page: { group: 'Foundations', label: 'Dashboard design system', desc: '', count: '' }, variants: [], tokens: [], isTokens: false, liveLoading: false, hasVariants: false, hasCss: false, pageCss: '', cssLbl: '', copyCss: () => {}, prev: { d: 'none', label: '', go: () => {} }, next: { d: 'none', label: '', go: () => {} }, dlTokens: () => {}, dlComponents: () => {}, dlCharts: () => {} };
     const all = L.groups.flatMap(g => g.pages);
-    const cnt = p => p.kind === 'tokens' ? L.T.COLOR_TOKENS.filter(t => t[0] === p.cat).length : (p.variants || []).length;
+    const cnt = p => p.kind === 'tokens' ? L.T.COLOR_TOKENS.filter(t => t[0] === p.cat).length : p.file ? (S.live[p.id] || []).length || p.count : (p.variants || []).length;
     const page = all.find(p => p.id === S.page) || all[0], idx = all.indexOf(page), q = S.q.trim().toLowerCase();
-    const GI = { 'Foundations': 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', 'Color tokens': 'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7A1.5 1.5 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01', 'Components': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'Dashboard patterns': 'M3 4h18v16H3zM9 4v16M9 9h12', 'Cards & graphs': 'M4 20V10M10 20V4M16 20v-7M22 20H2', 'Dashboard screens': 'M3 5h18v14H3zM3 9h18M8 9v10' };
+    const GI = { 'Foundations': 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', 'Color tokens': 'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7A1.5 1.5 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01', 'Components': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'Dashboard patterns': 'M3 4h18v16H3zM9 4v16M9 9h12', 'Cards & graphs': 'M4 20V10M10 20V4M16 20v-7M22 20H2', 'Dashboard screens': 'M3 5h18v14H3zM3 9h18M8 9v10', 'Patterns & cards': 'M3 4h18v16H3zM9 4v16M9 9h12', 'Pages': 'M3 4h18v12H3zM8 20h8M12 16v4M7 9l3 3 4-4 3 3', 'States & extras': 'M3 5h18v14H3zM3 9h18M8 9v10' };
     const nav = L.groups.map(g => { const items = g.pages.filter(p => !q || p.label.toLowerCase().includes(q)); const open = !S.closed[g.label] || !!q; return { label: g.label, ic: GI[g.label], count: g.pages.reduce((n, p) => n + cnt(p), 0), open, toggle: () => this.setState(s => ({ closed: { ...s.closed, [g.label]: !s.closed[g.label] } })), items: items.map(p => { const a = p.id === page.id; return { label: p.label, count: cnt(p), cur: a ? 'page' : 'false', go: () => this.go(p.id), bg: a ? 'linear-gradient(90deg,rgba(31,221,255,.12),rgba(31,221,255,.02))' : 'transparent', sh: a ? 'inset 0 0 0 1px rgba(31,221,255,.22)' : 'none', fg: a ? 'var(--t0)' : 'var(--t2)', fw: a ? 600 : 400 }; }) }; }).filter(g => g.items.length);
-    const variants = (page.variants || []).map((v, i) => { const key = page.id + i, code = (v.code || v.html).trim(), hidden = S.hide[key] != null ? S.hide[key] : narrow;
+    const pvars = page.file ? (S.live[page.id] || []) : (page.variants || []);
+    const variants = pvars.map((v, i) => { const key = page.id + i, code = (v.code || v.html).trim(), hidden = S.hide[key] != null ? S.hide[key] : narrow;
       return { name: v.name, note: v.note || false, code, showCode: !hidden, codeLbl: hidden ? 'Show code' : 'Hide code', copyLbl: S.copied === key ? 'Copied' : 'Copy code', copy: () => this.copy(code, key), toggle: () => this.setState(s => ({ hide: { ...s.hide, [key]: !hidden } })),
         preview: React.createElement('div', { key: key, className: 'av-root', dangerouslySetInnerHTML: { __html: v.html } }) }; });
     const tokens = page.kind === 'tokens' ? L.T.COLOR_TOKENS.filter(t => t[0] === page.cat).map(t => ({ name: t[1], dark: t[2], light: t[3], use: t[4], copied: S.copied === t[1] ? 'copied' : '', copy: () => this.copy(`var(${t[1]})`, t[1]) })) : [];
     const nb = p => p ? { label: p.label, go: () => this.go(p.id), d: 'inline-flex' } : { label: '', go: () => {}, d: 'none' };
-    return { ...base, loading: false, nav, variants, tokens, isTokens: page.kind === 'tokens', hasVariants: !!(page.variants || []).length,
+    return { ...base, loading: false, nav, variants, tokens, isTokens: page.kind === 'tokens', hasVariants: !!pvars.length, liveLoading: !!page.file && !S.live[page.id],
       page: { group: page.group, label: page.label, desc: page.desc, count: cnt(page) + (page.kind === 'tokens' ? ' tokens' : ' variants') },
       hasCss: !!page.css, pageCss: page.css || '', cssLbl: S.copied === 'css' ? 'Copied' : 'Copy CSS', copyCss: () => this.copy(page.css, 'css'),
       prev: nb(all[idx - 1]), next: nb(all[idx + 1]),
