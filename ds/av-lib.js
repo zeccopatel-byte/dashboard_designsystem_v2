@@ -1842,17 +1842,17 @@ css:`.av-customize-btn{display:inline-flex;align-items:center;gap:8px;height:36p
 .av-customize-btn:hover{border-color:var(--av-border-strong-02)}
 .av-customize-scrim{position:fixed;inset:0;z-index:68;background:var(--av-overlay-panel)}
 .av-customize{position:fixed;top:0;right:0;bottom:0;z-index:69;width:min(440px,100vw);display:flex;flex-direction:column;border-left:1px solid var(--av-border-subtle-01);background:var(--av-layer-01);color:var(--av-text-primary);font-family:var(--av-font-sans);box-shadow:var(--av-shadow-panel);animation:av-customize-in .28s var(--av-ease-enter)}
-.av-customize__head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid var(--av-border-subtle-00)}
+.av-customize__head{flex-shrink:0;display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid var(--av-border-subtle-00)}
 .av-customize__head>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .av-customize__title{margin:0;font-size:20px;font-weight:600;letter-spacing:-0.02em}
 .av-customize__sub{margin:0;font-size:13px;line-height:1.45;color:var(--av-text-tertiary)}
 .av-customize__x{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--av-border-subtle-01);background:transparent;color:var(--av-text-secondary);cursor:pointer}
-.av-customize__body{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.av-customize__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px}
 .av-customize__label{font-family:var(--av-font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--av-text-helper)}
 .av-customize__presets{display:flex;flex-wrap:wrap;gap:6px}
 .av-customize__preset{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--av-border-subtle-01);background:var(--av-layer-02);color:var(--av-text-secondary);font:inherit;font-size:13px;cursor:pointer}
 .av-customize__preset[aria-checked=true]{border-color:var(--av-text-primary);background:var(--av-text-primary);color:var(--av-background)}
-.av-customize__list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border:1px solid var(--av-border-subtle-01);border-radius:var(--av-radius-xl);overflow:hidden}
+.av-customize__list{flex-shrink:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border:1px solid var(--av-border-subtle-01);border-radius:var(--av-radius-xl);overflow:hidden}
 .av-customize__row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--av-border-subtle-00);background:var(--av-layer-01)}
 .av-customize__row:last-child{border-bottom:0}
 .av-customize__row[data-off=true] .av-customize__text,.av-customize__row[data-off=true] .av-customize__size{opacity:.45}
@@ -1870,7 +1870,7 @@ css:`.av-customize-btn{display:inline-flex;align-items:center;gap:8px;height:36p
 .av-customize__move button{width:26px;height:20px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:6px;background:transparent;color:var(--av-text-tertiary);cursor:pointer}
 .av-customize__move button:hover:not(:disabled){background:var(--av-layer-03);color:var(--av-text-primary)}
 .av-customize__move button:disabled{opacity:.3;cursor:default}
-.av-customize__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--av-border-subtle-00)}
+.av-customize__foot{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--av-border-subtle-00)}
 .av-customize__reset{padding:0;border:0;background:none;color:var(--av-text-secondary);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .av-customize__done{height:38px;padding:0 20px;border-radius:999px;border:0;background:var(--av-text-primary);color:var(--av-background);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 @keyframes av-customize-in{from{transform:translateX(24px);opacity:0}}
