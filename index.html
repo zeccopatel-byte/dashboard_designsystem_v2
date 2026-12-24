@@ -178,7 +178,7 @@ class Component extends DCLogic {
       { label: 'Color tokens', pages: [...new Set(T.COLOR_TOKENS.map(t => t[0]))].map(c => ({ id: 'tok-' + c.toLowerCase(), label: c, group: 'Color tokens', kind: 'tokens', cat: c, desc: c + ' tokens. Tap a token to copy var(). Light values apply under [data-theme="light"].' })) },
       { label: 'Components', pages: pick(C.COMPONENTS.map(c => c.id), 'Components').sort((a, b) => a.label.localeCompare(b.label)) },
       { label: 'Patterns & cards', pages: pick([...P.PATTERNS.map(x => x.id).filter(id => !DUP_PAT.has(id)), ...K.CARDS.map(x => x.id)], 'Patterns & cards') },
-      { label: 'Pages', pages: pick(['live-shell', 'live-intro', 'live-overview', 'live-findings', 'live-identities', 'live-scans', 'live-bulletins', 'live-portfolio', 'live-clients', 'live-members', 'live-connect', 'live-govern', 'live-deploy', 'live-observe', 'settings-v2', 'live-overlays'], 'Pages', { 'settings-v2': 'Settings' }) },
+      { label: 'Pages', pages: pick(['live-shell', 'live-intro', 'live-overview', 'live-findings', 'live-identities', 'live-scans', 'live-bulletins', 'live-portfolio', 'live-clients', 'live-members', 'live-connect', 'live-govern', 'live-deploy', 'live-observe', 'settings-v2', 'live-overlays', 'live-empty'], 'Pages', { 'settings-v2': 'Settings' }) },
       { label: 'Reports', pages: pick(['live-report-exec', 'live-report-full', 'live-report-comp'], 'Reports', { 'live-report-exec': 'Executive summary', 'live-report-full': 'Full findings', 'live-report-comp': 'Compliance mapping' }) },
       { label: 'States & extras', pages: pick(['screen-kit', 'v2-latest', 'profile-menu', 'row-actions', 'org-panel', 'help-guide-v2', 'buddy-chat', 'overlays'], 'States & extras') },
     ];
