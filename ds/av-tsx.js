@@ -41,6 +41,7 @@
       if (n === 'checked') { list.push('defaultChecked'); continue; }
       if (n === 'value' && (tag === 'input' || tag === 'select')) { list.push(`defaultValue=${av(v)}`); continue; }
       if (n === 'selected' && tag === 'option') { selectDefault = true; continue; }
+      if (n.startsWith('aria-') && v === '' && /^aria-(expanded|pressed|selected|checked|hidden|current|disabled|busy|haspopup)$/.test(n)) v = 'true';
       const key = ATTR[n] || (n.startsWith('aria-') || n.startsWith('data-') ? n : n.includes('-') || n.includes(':') ? camel(n) : n);
       if (BOOL.has(n) && (v === '' || v === n)) { list.push(ATTR[n] || n); continue; }
       if (NUM.has(key) && /^-?\d+(\.\d+)?$/.test(v.trim())) { list.push(`${key}={${v.trim()}}`); continue; }
@@ -51,7 +52,7 @@
 
   function text(t) {
     if (!t) return '';
-    if (/[{}<>]/.test(t)) return `{${q(t)}}`;
+    if (/[{}<>&]/.test(t)) return `{${q(t)}}`;
     return t;
   }
 
@@ -70,6 +71,10 @@
     if (n.nodeType !== 1) return '';
     const tag = n.tagName.toLowerCase() === n.tagName ? n.tagName : n.tagName.toLowerCase();
     const realTag = n.namespaceURI === 'http://www.w3.org/2000/svg' ? n.tagName : tag;
+    // Unknown tags (e.g. a stray "<grad>" in doc text): the browser shows only their content, so emit only the content.
+    if (n.namespaceURI !== 'http://www.w3.org/2000/svg' && !tag.includes('-') && document.createElement(tag) instanceof HTMLUnknownElement) {
+      return Array.from(n.childNodes).map(c => node(c, ind)).filter(Boolean).join('\n');
+    }
     const { list } = attrs(n);
     if (realTag === 'select') {
       const sel = Array.from(n.querySelectorAll('option')).find(o => o.hasAttribute('selected'));

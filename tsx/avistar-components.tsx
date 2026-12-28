@@ -8381,7 +8381,7 @@ export function IdentityMixCard(): JSX.Element {
         <div className="av-legend-rows">
           <div className="av-legend-rows__row">
             <span className="av-legend-rows__dot" style={{ background: "var(--av-text-primary)" }} />
-            <span className="av-legend-rows__label">Clinical & staff users</span>
+            <span className="av-legend-rows__label">{"Clinical & staff users"}</span>
             <span className="av-legend-rows__n">1,180</span>
             <span className="av-legend-rows__pct">25.6%</span>
           </div>
@@ -9928,7 +9928,7 @@ export function EngineeringHandbookElevationScrimsZIndex(): JSX.Element {
           <span>Blur 12px on --av-background-header</span>
         </div>
         <div className="av-spec__row">
-          <span>Menus & popovers</span>
+          <span>{"Menus & popovers"}</span>
           <span>40 · profile/row menus 70 over a transparent 69 click-catcher</span>
           <span>0 24px 60px .55 → .14 + 0 2px 6px .06</span>
         </div>
@@ -11630,7 +11630,7 @@ export function OrganizationPanelsCreateStep2(): JSX.Element {
             Back
           </button>
           <button className="av-btn av-btn--primary av-btn--xl">
-            Finish & start scanning
+            {"Finish & start scanning"}
             <svg className="av-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -12414,7 +12414,7 @@ export function ConnectAccount3Verify(): JSX.Element {
       <div className="av-wiz__foot">
         <span className="av-wiz__note">Takes about 10 seconds.</span>
         <button className="av-btn av-btn--primary" style={{ height: "44px" }}>
-          Verify & connect
+          {"Verify & connect"}
           <svg className="av-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -14628,7 +14628,7 @@ export function DrawersPanelsRemediateDrawer(): JSX.Element {
         <div className="av-drawer__foot">
           <span>1 of 2 steps done</span>
           <button className="av-btn av-btn--secondary">Later</button>
-          <button className="av-btn av-btn--primary">Mark fixed & re-scan</button>
+          <button className="av-btn av-btn--primary">{"Mark fixed & re-scan"}</button>
         </div>
       </aside>
     </div>
@@ -17520,7 +17520,7 @@ export function OverviewIdentityMix(): JSX.Element {
           <div style={{ display: "grid", gridTemplateColumns: "10px minmax(0px, 1fr) auto 44px", alignItems: "center", gap: "12px", height: "48px", borderBottom: "1px solid var(--av-layer-05)", cursor: "default" }}>
             <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "rgb(244, 244, 242)" }} />
             <span style={{ fontSize: "14px", color: "var(--av-text-secondary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              <span>Clinical & staff users</span>
+              <span>{"Clinical & staff users"}</span>
             </span>
             <span style={{ fontSize: "16px", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
               <span>1,180</span>
@@ -26422,7 +26422,7 @@ export function DrawersPanelsAndMenusRemediateDrawer(): JSX.Element {
           <span>0 of 3 steps done</span>
         </span>
         <button style={{ height: "40px", padding: "0px 14px", borderRadius: "999px", border: "1px solid var(--av-border-strong-02)", background: "transparent", color: "var(--av-text-primary)", fontSize: "14px", fontWeight: "500", cursor: "pointer" }}>Later</button>
-        <button className="av-h-2cca14" style={{ height: "40px", padding: "0px 20px", borderRadius: "999px", border: "0px", background: "var(--av-button-primary)", color: "rgb(255, 255, 255)", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>Mark fixed & re-scan</button>
+        <button className="av-h-2cca14" style={{ height: "40px", padding: "0px 20px", borderRadius: "999px", border: "0px", background: "var(--av-button-primary)", color: "rgb(255, 255, 255)", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>{"Mark fixed & re-scan"}</button>
       </div>
     </aside>
   );
