@@ -1,0 +1,6 @@
+/* Library additions on top of the generated CSS (hand-written, small). */
+/* Period switcher: active period in Signal, as on the live Overview cards. */
+.av-period--signal button[aria-pressed="true"]{background:var(--av-button-primary);color:var(--av-text-on-color)}
+.av-period--signal button[aria-pressed="true"]:hover{background:var(--av-button-primary-hover)}
+/* Donut segments animate their highlight. */
+.av-sdn__seg{transition:opacity var(--av-duration-fast),transform var(--av-duration-fast)}

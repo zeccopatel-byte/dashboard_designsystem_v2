@@ -11,6 +11,7 @@ export * from './patterns';
 export * from './cards';
 export * from './charts';
 export * from './layouts';
+export * from './pages';
 export * from './assets';
 export * from './utils';
 export type * from './types';

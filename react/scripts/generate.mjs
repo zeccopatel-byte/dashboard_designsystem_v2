@@ -41,7 +41,7 @@ const currentIds = new Set(current.map(p => p.id));
 // Pages the docs keep out of the published components.css (legacy, or shown only inside other pages).
 // Their CSS still styles markup the product uses (checkbox, radio, pagination, sidebar, top bar …), so it goes
 // FIRST: every current rule that shares a selector wins, exactly like the docs page.
-const earlier = [...C.COMPONENTS, ...P.PATTERNS, ...K.CARDS].filter(p => p.css && !currentIds.has(p.id));
+const earlier = [...C.COMPONENTS, ...P.PATTERNS, ...K.CARDS, ...S.SCREENS].filter(p => p.css && !currentIds.has(p.id));
 const block = p => `\n/* ── ${p.label} ── */\n${p.css}`;
 
 const ASSET_RE = /url\((['"]?)assets\/([^)'"]+)\1\)/g;

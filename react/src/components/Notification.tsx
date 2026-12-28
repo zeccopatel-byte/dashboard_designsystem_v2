@@ -95,3 +95,8 @@ export function useToast(): ToastApi {
   if (!ctx) throw new Error('useToast must be used inside <ToastProvider>');
   return ctx;
 }
+
+/** Like useToast, but returns null outside a ToastProvider instead of throwing. */
+export function useOptionalToast(): ToastApi | null {
+  return useContext(ToastContext);
+}
