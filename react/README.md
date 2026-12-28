@@ -5,6 +5,17 @@ Avistar Dashboard Design System v2 as typed React components.
 - Nothing here is a redesign. The CSS, tokens, icons, nav glyphs, mascots and 3D icons are **generated** from the design system source in `../ds/` (the same `av-lib.js` the docs site at dashboarddesignsystemv2.vercel.app runs). The components emit the exact `av-*` markup that the docs document.
 - Live showcase: `/react-showcase/` on the docs site, or `npm run dev` here.
 
+## The whole dashboard in one component
+
+```tsx
+import '@avistar/dashboard-ds/styles.css';
+import { ThemeProvider, ToastProvider, DashboardApp } from '@avistar/dashboard-ds';
+
+<ThemeProvider storageKey="av-theme"><ToastProvider><DashboardApp /></ToastProvider></ThemeProvider>
+```
+
+Every page takes `data` (shaped like `sampleData`) and `onNavigate`, so engineers swap the sample data for API responses and plug in their router (`page` / `onPageChange` on `DashboardApp`). The sample data is illustrative only.
+
 ## Install and set up
 
 ```bash
@@ -66,8 +77,9 @@ Breakpoints are container queries on `.av-root`: under 900px the sidebar becomes
 | Feedback | `InlineNotification`, `Toast`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `InlineLoading`, `Skeleton`, `ProcessingState`, `ProcessingTray`, `EmptyState` |
 | Data | `DataTable` (typed columns, sort, selection, batch actions), `TableIdentity`, `GridTable` (v2 grid rows), `ContainedList`, `StructuredList`, `StructuredTable` |
 | Cards | `Card`, `CardHeader`, `DashboardCard`, `PostureScoreCard`, `FixCard`, `FixGrid`, `StatStrip`, `RingSummaryCard`, `Mascot`, `SeverityPill` |
-| Charts | `DotRing`, `SegmentedDonut`, `ScoreDonut`, `ChartLegend`, `TrendChart`, `SeverityRows`, `StackBar`, `TrendBars`, `Sparkline`, `SeverityStack`, `ChartCard` |
-| Layout | `DashboardLayout`, `PageHeader` |
+| Charts | `DonutBreakdownCard`, `PeriodSwitcher`, `LegendRows`, `SegmentedDonut`, `ScoreDonut`, `ChartLegend`, `TrendChart`, `SeverityRows`, `StackBar`, `TrendBars`, `Sparkline`, `SeverityStack`, `ChartCard` |
+| Layout | `DashboardLayout`, `PageHeader`, `NotificationsPanel` |
+| Pages | `DashboardApp` (the whole dashboard), `OverviewPage`, `FindingsPage`, `IdentitiesPage`, `ScansPage`, `BulletinsPage`, `PortfolioPage`, `ClientsPage`, `MembersPage`, `SettingsPage`, `ConnectAccountPage`, `sampleData` |
 
 ## Accessibility
 
@@ -89,7 +101,8 @@ Do not edit the generated files by hand. Change the design system in `../ds`, th
 
 ## Known gaps
 
-- **Not yet componentized:** the full page compositions (Connect account flow, Help guide, Avistar Buddy chat, report previews, notifications panel, org settings panels, customize Overview panel) and the orb renderer (`orb.js`). Their CSS is included, so you can build them from these components plus the documented markup.
-- **Native select:** `Select` uses the native popup. The docs site restyles it with a script; use `Dropdown` when you need the custom list.
-- **Posture rating:** `PostureScoreCard` derives the rating from the documented thresholds (0–64 poor, 65–79 fair, 80+ good). One docs sample shows "Fair" at 64. Pass `rating` to override.
-- **Date picker** is single-date. Range selection is available as `Calendar` `rangeEnd` highlighting, not as a full range picker.
+- **Sample data:** pages ship with sample data (`sampleData`). Connect them to the real API.
+- **Not ported:** the Help guide tour, Avistar Buddy chat, report previews and the 3D orb. Their CSS is included.
+- **Native select:** `Select` uses the browser's list. Use `Dropdown` for the styled one.
+- **Posture rating:** derived from the documented thresholds (0–64 poor, 65–79 fair, 80+ good). Pass `rating` to override.
+- **Date picker** picks single dates. `Calendar` can highlight a range with `rangeEnd`.

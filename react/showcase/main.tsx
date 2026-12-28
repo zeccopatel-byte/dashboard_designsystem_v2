@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../src/styles/index.css';
 import './showcase.css';
-import { ThemeProvider, ToastProvider, useTheme, IconButton, ContentSwitcher, brandMark, CodeSnippet, InlineNotification } from '@avistar/dashboard-ds';
+import { ThemeProvider, ToastProvider, useTheme, IconButton, ContentSwitcher, brandMark, CodeSnippet, InlineNotification, DashboardApp, Button, type AppPage } from '@avistar/dashboard-ds';
 import type { Section } from './types';
 import { foundations } from './sections/foundations';
 import { components } from './sections/components';
@@ -29,6 +29,10 @@ function GettingStarted() {
         <span className="av-eyebrow">Avistar Dashboard DS · v2.3 · React + TypeScript</span>
         <h1>Getting started</h1>
         <p>Typed React components for the Avistar dashboard. Styles, tokens, icons and art are generated from the design system source in <code className="av-code-inline">ds/</code>, so the components render exactly the markup and classes documented at dashboarddesignsystemv2.vercel.app.</p>
+      </div>
+      <div className="av-tile av-tile--glow-ion" style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
+        <span className="av-stack" style={{ gap: 4 }}><span className="av-tile__title">The whole dashboard, in TSX</span><span className="av-tile__text">Overview, Findings, Identities, Scans, Bulletins, All clients, Manage clients, Members, Settings and Connect account, with the sidebar, top bar, account switcher and notifications. Sample data only.</span></span>
+        <Button kind="primary" href="#app/overview" iconRight="arrow">Open the dashboard app</Button>
       </div>
       <CodeSnippet variant="multi" code={`import '@avistar/dashboard-ds/styles.css';\nimport { ThemeProvider, ToastProvider, Button } from '@avistar/dashboard-ds';`}>{`// 1. Fonts (index.html)
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -88,6 +92,21 @@ function SectionView({ s, width }: { s: Section; width: Width }) {
   );
 }
 
+const APP_PAGES: Array<{ id: AppPage; label: string }> = [
+  { id: 'overview', label: 'Overview' }, { id: 'findings', label: 'Findings' }, { id: 'identities', label: 'Identities' }, { id: 'scans', label: 'Scans' },
+  { id: 'bulletins', label: 'Bulletins' }, { id: 'portfolio', label: 'All clients' }, { id: 'clients', label: 'Manage clients' }, { id: 'members', label: 'Members' },
+  { id: 'settings', label: 'Settings' }, { id: 'connect', label: 'Connect account' },
+];
+
+function AppView({ page }: { page: AppPage }) {
+  return (
+    <>
+      <DashboardApp page={page} onPageChange={p => { window.location.hash = `app/${p}`; }} />
+      <a href="#" className="av-btn av-btn--secondary av-btn--sm" style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 70, background: 'var(--av-layer-01)' }}>← Components</a>
+    </>
+  );
+}
+
 function Shell() {
   const hash = useHash();
   const { resolvedTheme, toggleTheme } = useTheme();
@@ -95,11 +114,17 @@ function Shell() {
   const [navOpen, setNavOpen] = useState(false);
   const current = useMemo(() => SECTIONS.find(s => s.id === hash), [hash]);
   useEffect(() => { window.scrollTo(0, 0); setNavOpen(false); document.title = `${current ? current.label + ' · ' : ''}Avistar Dashboard DS · React`; }, [current]);
+  if (hash === 'app' || hash.startsWith('app/')) {
+    const p = (hash.split('/')[1] as AppPage) || 'overview';
+    return <AppView page={APP_PAGES.some(x => x.id === p) ? p : 'overview'} />;
+  }
   return (
     <div className="sc">
       <nav className="sc-nav" data-open={navOpen} aria-label="Sections">
         <div className="sc-brand"><img src={brandMark} alt="" width={26} height={23} /><span><b>Avistar Dashboard DS</b><small>React · v2.3</small></span></div>
         <a href="#" aria-current={!current ? 'page' : undefined}>Getting started</a>
+        <h2>Dashboard app</h2>
+        {APP_PAGES.map(p => <a key={p.id} href={`#app/${p.id}`}>{p.label}</a>)}
         {GROUPS.map(g => (
           <div key={g}>
             <h2>{g}</h2>

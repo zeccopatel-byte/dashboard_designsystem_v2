@@ -51,13 +51,13 @@ export function SegmentedDonut({ segments, centerValue, centerLabel, brandNumber
 }
 
 /** Score donut: Ion → Signal sweep up to the score. */
-export function ScoreDonut({ score, max = 100, size = 'clamp(120px,36vw,200px)' }: { score: number; max?: number; size?: CSSProperties['width'] }) {
+export function ScoreDonut({ score, max = 100, size = 'clamp(120px,36vw,200px)', numberSize = 44 }: { score: number; max?: number; size?: CSSProperties['width']; numberSize?: number }) {
   const pct = Math.max(0, Math.min(100, (score / max) * 100));
   return (
     <div className="av-sdn" style={{ width: size }} role="img" aria-label={`Score ${score} of ${max}`}>
       <div className="av-sdn__track" />
       <div className="av-sdn__seg" style={{ background: `conic-gradient(from 0deg,#1FDDFF 0%,#FF4B1F ${pct}%,transparent ${pct}% 100%)` }} aria-hidden="true" />
-      <div className="av-sdn__c"><span className="av-sdn__num av-sdn__num--brand" style={{ fontSize: 44 }}>{score}</span><span className="av-sdn__lbl">/ {max}</span></div>
+      <div className="av-sdn__c"><span className="av-sdn__num av-sdn__num--brand" style={{ fontSize: numberSize }}>{score}</span>{numberSize >= 28 ? <span className="av-sdn__lbl">/ {max}</span> : null}</div>
     </div>
   );
 }

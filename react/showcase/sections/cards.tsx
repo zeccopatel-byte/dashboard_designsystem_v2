@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import {
   Card, CardHeader, DashboardCard, PostureScoreCard, FixCard, FixGrid, StatStrip, RingSummaryCard, Mascot, SeverityPill, Link,
-  DotRing, SegmentedDonut, ScoreDonut, ChartLegend, Sparkline, StackBar, TrendBars, ChartCard, TrendChart, SeverityRows, SeverityStack, SEVERITY_COLORS,
+  DonutBreakdownCard, LegendRows, PeriodSwitcher, SegmentedDonut, ScoreDonut, Sparkline, StackBar, TrendBars, ChartCard, TrendChart, SeverityRows, SeverityStack, SEVERITY_COLORS,
 } from '@avistar/dashboard-ds';
 import type { Section } from '../types';
 
@@ -14,16 +13,14 @@ const SEV = [
   { key: 'medium', label: 'Medium', count: 133, color: SEVERITY_COLORS.medium }, { key: 'low', label: 'Low', count: 91, color: SEVERITY_COLORS.low },
 ];
 
-function RingDemo() {
-  const [hi, setHi] = useState<number | undefined>();
-  return (
-    <div className="av-row" style={{ gap: 32, alignItems: 'center' }}>
-      <DotRing label="Posture 64 of 100" values={[64, 36]} colors={['#FF4B1F', 'var(--av-border-strong-02)']} gradient size={180} />
-      <DotRing label="Findings by severity" values={SEV.map(s => s.count)} colors={SEV.map(s => s.color)} highlight={hi} size={180} />
-      <ChartLegend onHover={setHi} items={SEV.map(s => ({ label: s.label, value: s.count, color: s.color }))} />
-    </div>
-  );
-}
+const MIX = [
+  { label: 'Clinical & staff users', value: 1180, color: 'var(--av-text-primary)' },
+  { label: 'Service accounts', value: 1904, color: '#FF4B1F' },
+  { label: 'AI agents', value: 412, color: '#1FDDFF' },
+  { label: 'API keys', value: 866, color: '#FFB547' },
+  { label: 'OAuth apps', value: 240, color: 'var(--av-support-neutral)' },
+];
+const PERIODS = [{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'quarter', label: 'Quarter' }, { value: 'year', label: 'Year' }];
 
 export const cards: Section[] = [
   {
@@ -58,10 +55,11 @@ export const cards: Section[] = [
   },
   {
     id: 'charts', label: 'Charts', group: 'Cards & charts',
-    description: 'Dot-matrix rings (Bayer-dithered canvas, redraws on theme change), segmented donut, trend with forecast, severity rows, stacked bar, sparklines, trend bars and table severity stacks. Every chart has a text alternative.',
-    imports: "import { DotRing, TrendChart, SeverityRows, StackBar, Sparkline, TrendBars, SeverityStack } from '@avistar/dashboard-ds';",
+    description: 'Donut breakdown (Identity mix), segmented donut, trend with forecast, severity rows, stacked bar, sparklines, trend bars and table severity stacks. Every chart has a text alternative.',
+    imports: "import { DonutBreakdownCard, SegmentedDonut, LegendRows, PeriodSwitcher, TrendChart, SeverityRows, StackBar, Sparkline, TrendBars, SeverityStack } from '@avistar/dashboard-ds';",
     examples: [
-      { name: 'Dot-matrix rings', code: "<DotRing label=\"Posture 64 of 100\" values={[64, 36]} colors={['#FF4B1F', 'var(--av-border-strong-02)']} gradient />", render: () => <RingDemo /> },
+      { name: 'Donut breakdown (Identity mix)', note: 'Hover a row to highlight its segment.', code: "<DonutBreakdownCard title=\"Identity mix\" unit=\"identities\" segments={mix}\n  periods={[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} defaultPeriod=\"month\" />", render: () => <div style={{ width: '100%', maxWidth: 680 }}><DonutBreakdownCard title="Identity mix" unit="identities" segments={MIX} periods={PERIODS} defaultPeriod="month" /></div> },
+      { name: 'Parts: donut · legend rows · period switch', render: () => <div className="av-row" style={{ alignItems: 'center', gap: 32 }}><SegmentedDonut size={180} numberSize={34} centerValue="4.6k" centerLabel="identities" segments={MIX} /><div style={{ width: 360 }}><LegendRows items={MIX} /></div><PeriodSwitcher options={PERIODS} defaultValue="week" /></div> },
       { name: 'Trend with forecast · severity rows', code: '<TrendChart label="Open findings, 30 days and 14-day forecast" values={past} forecast={next} endLabel="338 projected" axis={[\'30d ago\', \'Today\', \'+14d\']} />', render: () => <div style={{ maxWidth: 460, width: '100%' }}><Card glow="signal" weave="tr"><CardHeader icon="fix" title="By severity" subtitle="Open findings over 30 days" /><div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><span className="av-kpi__num">293</span><span style={{ fontSize: 13, color: 'var(--av-text-tertiary)' }}>open today</span></div><TrendChart label="Open findings over 30 days with a 14 day forecast" values={[40, 62, 52, 90, 130, 120, 165, 210]} forecast={[240, 275, 310]} endLabel="338 projected" axis={['30d ago', 'Today', '+14d']} /><SeverityRows rows={SEV} /></Card></div> },
       { name: 'Stack bar · sparklines · bars · table stack', render: () => <div className="av-row" style={{ alignItems: 'flex-start', gap: 20 }}><ChartCard title="Open by severity" meta={<span className="av-mono" style={{ fontSize: 11, color: 'var(--av-text-helper)' }}>293</span>} style={{ width: 380 }}><StackBar items={SEV.map(s => ({ label: s.label, value: s.count, color: s.color }))} /></ChartCard><ChartCard title="Findings by week" meta={<span className="av-eyebrow">12 weeks</span>} style={{ width: 380 }}><TrendBars label="Findings by week, last 12 weeks" values={[40, 55, 35, 70, 62, 85, 48, 66, 90, 58, 52, 44]} /></ChartCard><div className="av-stack"><Sparkline label="Trend down" values={[9, 6, 8, 3, 4, 2, 3, 1]} /><Sparkline label="Trend up" color="var(--av-support-high)" values={[1, 9, 4, 5, 2, 3, 1, 7]} /><div style={{ width: 200 }}><SeverityStack counts={{ critical: 5, high: 64, medium: 133, low: 91 }} /></div><SegmentedDonut size={120} numberSize={22} centerLabel="total" segments={SCANNERS} /></div></div> },
     ],
