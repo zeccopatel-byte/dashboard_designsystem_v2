@@ -11,6 +11,8 @@ npx serve .
 - `support.js` — page runtime
 - `ds/` — library: tokens, components, patterns, cards, charts runtime (`av-charts.js`)
 - `orb.js` — orb renderer
+- `react/` — React + TypeScript component library generated from `ds/` (see react/README.md)
+- `react-showcase/` — built component showcase (served at /react-showcase/)
 - `assets/` — logo mark, wordmark, provider logos, icons, mascots, illustrations, patterns
 
 ## Deploy (Vercel)
