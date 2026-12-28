@@ -1,4 +1,4 @@
-# @avistar/dashboard-ds — React + TypeScript
+# @avistar/dashboard-ds: React + TypeScript
 
 Avistar Dashboard Design System v2 as typed React components.
 
